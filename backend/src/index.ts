@@ -1,3 +1,1 @@
-export function helloWorld(name: string) : string {
-    return `Hello ${name}`;
-}
+console.log("Nothing to see here");

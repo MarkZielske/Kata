@@ -1,20 +1,5 @@
 import { describe, it, expect } from 'vitest';
-
-interface Item {
-    id: string;
-    name: string;
-    price: number;
-}
-
-function checkout(items: Item[], cart: string[]) : number {
-    let total = 0;
-    for (const id of cart) {
-        const currentItem = items.find(item => item.id === id);
-        total += currentItem?.price ?? 0;
-    }
-
-    return total;
-}
+import { checkout } from './checkout';
 
 describe('Checkout', () => {
 

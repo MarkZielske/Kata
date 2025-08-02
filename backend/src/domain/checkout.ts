@@ -1,3 +1,5 @@
+import { Item } from './types'
+
 export function checkout(items: Item[], cart: string[]) : number {
     let total = 0;
     for (const id of cart) {

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { checkout } from './checkout';
+import { Item } from './types'
 
 describe('Checkout', () => {
 

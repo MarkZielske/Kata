@@ -41,9 +41,18 @@ export function createItem(id: string, name: string, price: number) : Item {
     return { id: createItemId(id), name, price: createPrice(price) };
 }
 
+export function createDiscount(id: string, quantity: number, price: number) : Discount {
+    return { itemId: createItemId(id), quantity, discountedPrice: createPrice(price) };
+}
+
 export interface Item {
     id: ItemId;
     name: string;
     price: Price;
 }
 
+export interface Discount {
+  itemId: ItemId;
+  quantity: number;
+  discountedPrice: Price;
+}

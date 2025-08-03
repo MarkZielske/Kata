@@ -1,25 +1,26 @@
 import express from 'express';
 import cors from 'cors';
 import { getAllItems, getItems } from './data/items';
+import { getDiscounts } from './data/discounts';
 import { checkout } from './domain/checkout';
 import { DomainError } from './domain/types';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors()) // etwas zu lax fuer production, aber ok fuer Demo-Zwecke
-app.use(express.json())
+const router = express.Router();
 
-app.get('/items', (req, res) => {
+router.get('/items', (req, res) => {
     res.json(getAllItems());
 });
 
-app.post('/checkout', (req, res) => {
+router.post('/checkout', (req, res) => {
     try {
         const cart = req.body.cart;
 
         const items = getItems(cart);
-        const total = checkout(items, cart);
+        const discounts = getDiscounts(cart);
+        const total = checkout(items, cart, discounts);
 
         res.json({ total });
     } catch (e) {
@@ -31,6 +32,12 @@ app.post('/checkout', (req, res) => {
     }
 })
 
+app.use(router);
+app.use(cors()); // etwas zu lax fuer production, aber ok fuer Demo-Zwecke
+app.use(express.json());
+
 app.listen(PORT, () => {
     console.log(`Server is running at http://localhost:${PORT}`);
 });
+
+export default router;

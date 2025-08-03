@@ -1,6 +1,6 @@
 import request from 'supertest';
 import express from 'express';
-import router from './index';
+import router from './handler';
 import { describe, it, expect } from 'vitest';
 
 const app = express();

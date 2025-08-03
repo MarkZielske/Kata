@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { getAllItems } from './data/items';
 import { checkout } from './domain/checkout';
+import { DomainError } from './domain/types';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -22,7 +23,11 @@ app.post('/checkout', (req, res) => {
 
         res.json({ total });
     } catch (e) {
-        res.status(500).json({ error: 'Internal server error' });
+        if (e instanceof DomainError) {
+            res.status(400).json( { error: e.message } );
+        } else {
+            res.status(500).json({ error: 'Internal server error' });
+        }
     }
 })
 

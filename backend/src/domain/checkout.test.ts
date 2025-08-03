@@ -1,14 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { checkout } from './checkout';
-import { Item } from './types'
+import { Item, createItem, UnknownItemError } from './types'
 
 describe('Checkout', () => {
 
     const items: Item[] = [
-        { id: 'apple', name: 'Apple', price: 30 },
-        { id: 'banana', name: 'Banana', price: 50 },
-        { id: 'peach', name: 'Peach', price: 60 },
-        { id: 'kiwi', name: 'Kiwi', price: 20 },
+        createItem('apple', 'Apple', 30),
+        createItem('banana', 'Banana', 50),
+        createItem('peach', 'Peach', 60),
+        createItem('kiwi', 'Kiwi', 20),
     ];
 
     it ("berechnet keinen Preis bei einem leerer Warenkorb", () => {
@@ -41,6 +41,12 @@ describe('Checkout', () => {
         const res = checkout(items, cart)
 
         expect(res).toBe(120)
+    })
+
+    it('gibt Fehler bei unbekannten Produkt im Cart zurueck', () => {
+        const cart = ['potato']
+
+        expect(() => checkout(items, cart)).toThrow(UnknownItemError)
     })
 
 })

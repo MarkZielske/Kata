@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { getAllItems } from './data/items';
+import { getAllItems, getItems } from './data/items';
 import { checkout } from './domain/checkout';
 import { DomainError } from './domain/types';
 
@@ -16,9 +16,9 @@ app.get('/items', (req, res) => {
 
 app.post('/checkout', (req, res) => {
     try {
-        const cart: string[] = req.body.cart;
+        const cart = req.body.cart;
 
-        const items = getAllItems(); // TODO: nur die Artikel laden, die im cart sind.
+        const items = getItems(cart);
         const total = checkout(items, cart);
 
         res.json({ total });
